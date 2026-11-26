@@ -1,6 +1,6 @@
 # HANDOFF — Marchesi di Grésy
 
-Aggiornato: 2026-11-18
+Aggiornato: 2026-11-26
 
 ## 1. Obiettivo
 Sito della tenuta Marchesi di Grésy portato da Webflow a **Astro statico** self-hosted su RunCloud, per eliminare il canone Webflow. Bilingue IT/EN, Claude come CMS via Markdown. **Live in produzione dal 29/09/2026.**
@@ -21,9 +21,15 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
 ## 4. Stato attuale
 - **Funziona (verificato 29/09):** `https://www.marchesidigresy.com` live su RunCloud, cert Let's Encrypt valido (→ 28/12), apex → 301 → www. DNS propagato su tutti i resolver. **Modulo contatti attivo**: POST → `{"ok":true}`, mail consegnata in inbox (test a info@simoneattana.com).
 - **Live (verificato 18/11):** GA4 consent-gated sulla **proprietà propria `G-YYBYJVM4J1`**, sitemap (`/sitemap-index.xml`, 60 URL) e `robots.txt` **in produzione** su `www.marchesidigresy.com` (HTTP 200).
+- **Live (verificato 26/11):** redirect 301 dei vecchi URL Webflow mappati alle **pagine nuove corrispondenti** (standalone nginx RunCloud), verificati live.
 - **Da fare a mano (utente):** vedi Prossimi passi.
 
-## 5. Ultima sessione (2026-11-18)
+## 5. Ultima sessione (2026-11-26)
+- **Alert Google Search Console "Nuovi motivi impediscono l'indicizzazione".** Analizzato il report *Indicizzazione pagine*: **nessun difetto reale** — i motivi (reindirizzamento, duplicata senza canonico, 404, alternativa con canonical) sono il normale strascico della migrazione. 49 pagine indicizzate, 60/60 URL sitemap a 200, canonical self + hreflang IT/EN corretti (verificato live).
+- **Link rotti legacy → pagine nuove (301).** Ricostruita la struttura URL della vecchia produzione Webflow (snapshot `../marchesidigresy-webflow-snapshot` + grafo link interni + GSC); ogni vecchio URL rotto o mandato genericamente in home ora reindirizza alla pagina corrispondente: `/about`→`/letenute`, `/agriturismo`→`/wine-resort`, `/diary`→`/`, `/vini/chardonnay`(+`-copy`,`-copy-2`)→`/vini/chardonnay-langhe-doc`, `/news`+`/news/*`+`/press`+`/press-area/*`→`/i-vini`.
+- **Deploy:** regole aggiunte alla standalone nginx `mdg.location.main-before.www-to-non-www.conf` dal pannello RunCloud (`nginx -t` ok + reload); handler `/contact.php` (chiave SendGrid) **lasciato intatto**. Verificato live: vecchi URL → 301 al target giusto, target → 200, pagine IT/EN e URL puliti → 200. Repo: `deploy/nginx-runcloud.conf` allineato.
+
+### Sessione precedente (18/11) — Analytics/SEO
 - **Verifica connessioni Analytics/Search Console.** Scoperto che il GA4 del sito Webflow (`G-XYWY12QBCB`, su tutte le pagine) era stato **perso nel porting**: assente in sorgente e sul live. GSC risulta ancora verificato via TXT DNS (`google-site-verification=UoeIKdKUCv8…`, su apex+www), ma il sito non aveva sitemap né robots (404).
 - **Fatto:** riagganciato GA4 **dietro consenso** del banner (nuovo `src/components/Analytics.astro`; `CookieBanner.astro` emette `mdg:consent`, GA parte senza reload); aggiunta **sitemap** (`@astrojs/sitemap` → `/sitemap-index.xml`, URL puliti) e **`public/robots.txt`**. Build verde (60 pagine); comportamento consent-gating verificato nel browser (niente GA prima del consenso, GA attivo dopo "Accetta" e su visita di ritorno).
 - File toccati (repo): `src/components/Analytics.astro` (nuovo), `src/layouts/Base.astro`, `src/components/CookieBanner.astro`, `astro.config.mjs`, `public/robots.txt`, `package.json` + `package-lock.json`. Commit `e5c438b` su `main`; build **deployata** sul branch `deploy` (`782877a`) e **verificata live** (GA su 60/60 pagine, sitemap/robots 200).
@@ -54,6 +60,7 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
 - Immagini e mappe vigne: byte-identiche alla produzione, punti calibrati a 1180px. **Non rigenerare.**
 - 2 video (Lavanda, 2° video la-serra) morti anche in produzione: non recuperabili, nessuna azione richiesta.
 - `public/googleae919649c59bc061.html` è il file di verifica di Google Search Console: **non rimuoverlo** (si perderebbe la verifica della proprietà `https://www.marchesidigresy.com/`).
+- **Redirect 301 legacy** (vecchi URL Webflow → pagine nuove) nella stessa standalone nginx `mdg.location.main-before.www-to-non-www.conf` (righe `location = /…` e `location ^~ /…`), con replica documentale in `deploy/nginx-runcloud.conf`. Precedenza nginx: `=` e `^~` battono la regex degli URL puliti, quindi non toccano le pagine esistenti. ⚠️ **La config live contiene la chiave SendGrid in chiaro** (handler `/contact.php`): è sensibile, non condividerla e non sovrascrivere quella riga.
 
 ## 9. File da leggere per primi
 - `AGENTS.md` — regole, comandi, deploy.

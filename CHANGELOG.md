@@ -15,6 +15,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/it/1.1.0/); versioni [Sem
 - Documenti di continuità: `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `CHANGELOG.md`.
 
 ### Changed
+- **Redirect 301 legacy mappati alle pagine nuove corrispondenti** (non più genericamente in home): `/about`→`/letenute`, `/agriturismo`→`/wine-resort`, `/diary`→`/`, `/vini/chardonnay`+`-copy`+`-copy-2`→`/vini/chardonnay-langhe-doc`, `/news`+`/news/*`+`/press`+`/press-area/*`→`/i-vini`. Applicato nella standalone nginx RunCloud (`mdg.location.main-before.www-to-non-www.conf`) + replica in `deploy/nginx-runcloud.conf`. Verificato live (301 → target corretto, target 200).
 - **GO-LIVE (29/09/2026):** dominio `marchesidigresy.com` spostato da Webflow a RunCloud (`45.141.22.157`); `www` = CNAME → apex; apex → 301 → www; SSL Let's Encrypt ri-emesso sul dominio reale.
 - `contact.php`: destinatario `hello@marchesidigresy.com`, lettura key da `$_SERVER`/env/file.
 - Pagina `/i-vini`: colori titoli categoria e a capo dei nomi vino allineati alla produzione.
