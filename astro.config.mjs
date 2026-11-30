@@ -10,6 +10,9 @@ export default defineConfig({
   build: { format: 'file' },
   devToolbar: { enabled: false },
   // Sitemap per Search Console: genera /sitemap-index.xml (+ /sitemap-0.xml). robots.txt la indica.
-  integrations: [sitemap()],
+  integrations: [sitemap({
+    // Alternate hreflang i18n nella sitemap (IT default senza prefisso, EN sotto /en).
+    i18n: { defaultLocale: 'it', locales: { it: 'it-IT', en: 'en-US' } },
+  })],
   // I redirect legacy (301) sono in public/_redirects (Cloudflare Pages): vero 301, non meta-refresh.
 });

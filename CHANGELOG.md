@@ -12,6 +12,11 @@ Formato: [Keep a Changelog](https://keepachangelog.com/it/1.1.0/); versioni [Sem
   - **Open Graph + Twitter Card** in `Base.astro` (anteprime social con titolo/descrizione/immagine).
   - **`public/llms.txt`**: file di contesto per i motori generativi (ChatGPT/Perplexity/AI Overviews).
   - **`<h1>` (sr-only)** sulla home IT/EN + utility `.sr-only` in `global.css` (nessun cambiamento visibile).
+- **SEO/GEO — P2 invisibile** (nessun cambiamento al frontend, solo `<head>`/sitemap):
+  - **Product JSON-LD** su ogni scheda vino (`/vini/<slug>`): nome, immagine, brand, categoria, `manufacturer` → `#winery`.
+  - **BreadcrumbList JSON-LD** su schede vino (Home › I Vini › vino) e pagine tenute (Home › Le Tenute › tenuta).
+  - **Sitemap con alternate hreflang i18n** (`@astrojs/sitemap` i18n: IT `it-IT` default + EN `en-US` sotto `/en`).
+  - Verificato: JSON-LD valido su 20/20 schede vino; body renderizzato **identico** al P1 (zero impatto visivo).
 - **Google Analytics 4** caricato **solo dopo consenso** del banner (nuovo `src/components/Analytics.astro`; `CookieBanner.astro` emette l'evento `mdg:consent`; niente tracciamento prima del consenso né su "Rifiuta"). Proprietà **`G-YYBYJVM4J1`** — account/proprietà GA **di proprietà dell'utente** (la `G-XYWY12QBCB` del Webflow non era accessibile all'utente).
 - **Sitemap XML + robots.txt** per Google Search Console: integrazione `@astrojs/sitemap` (`/sitemap-index.xml` + `/sitemap-0.xml`, URL senza slash finale) e `public/robots.txt` che indica la sitemap.
 - **File di verifica Google Search Console** (`public/googleae919649c59bc061.html`): proprietà GSC URL-prefix `https://www.marchesidigresy.com/` verificata (metodo File HTML); sitemap inviata in GSC.

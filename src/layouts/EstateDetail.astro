@@ -12,8 +12,20 @@ interface Props { slug: string; lang?: string }
 const { slug, lang = 'it' } = Astro.props;
 const site = loadSite(lang);
 const page = loadContent(slug, lang);
+// Dati strutturati (solo <head>, nessun impatto visivo): BreadcrumbList.
+const B = Astro.site ?? new URL('http://localhost:4321');
+const absUrl = (u) => new URL(u, B).href;
+const estateName = page.hero?.title ?? page.title;
+const estateSchema = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Marchesi di Grésy', item: absUrl(lang === 'en' ? '/en' : '/') },
+    { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'The Estates' : 'Le Tenute', item: absUrl(lang === 'en' ? '/en/letenute' : '/letenute') },
+    { '@type': 'ListItem', position: 3, name: estateName, item: absUrl((lang === 'en' ? '/en/' : '/') + slug) },
+  ],
+}];
 ---
-<Base title={page.seoTitle ?? page.title} description={page.seoDescription ?? page.intro?.[0]} lang={lang}>
+<Base title={page.seoTitle ?? page.title} description={page.seoDescription ?? page.intro?.[0]} schema={estateSchema} lang={lang}>
   <Hero hero={page.hero} menu={site.menu} title={page.hero.title} subtitle={page.hero.subtitle} />
 
   <section class="intro">
