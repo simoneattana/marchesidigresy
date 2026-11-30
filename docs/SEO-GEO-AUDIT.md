@@ -14,7 +14,7 @@ Il sito è **tecnicamente sano**: sitemap, robots, canonical self-referencing, h
 I margini di crescita veri non sono tecnici di base, ma di **messa a fuoco**:
 
 1. **Title e meta description deboli** → si perdono clic su impressioni **già presenti**. Pagine come `/wine-resort` (625 impressioni, CTR **0,8%**) e `/letenute` (581 impr., **0,9%**) hanno titoli nudi ("Ospitalità", "Le Tenute") che non invogliano il clic. È il quick win a ROI più alto: migliora i clic senza creare nuovi contenuti.
-2. **20 schede vino scarne e orfane** → Google ne ha **19 "Rilevata, ma non indicizzata"**. Non sono linkate da nessuna pagina (solo in sitemap) e contengono solo nome + foto + PDF. Collegarle e arricchirle sblocca ~19 pagine indicizzabili.
+2. **19 schede vino scarne e orfane** → Google ne ha **19 "Rilevata, ma non indicizzata"** (coincidono: sono esattamente le 19 schede IT). Non sono linkate da nessuna pagina (solo in sitemap) e contengono solo nome + foto + PDF. Collegarle e arricchirle le sblocca per l'indicizzazione.
 3. **Zero dati strutturati (JSON-LD)** → il sito è invisibile al Knowledge Graph di Google e agli assistenti AI come entità. Per una cantina con NAP, social e prodotti già disponibili nei dati, è la leva più forte sia per la SEO sia per la GEO.
 4. **Zero asset GEO** → niente `llms.txt`, niente blocchi-risposta/FAQ, niente Open Graph. Contenuti non "estraibili" né citabili da ChatGPT/Perplexity/AI Overviews.
 
@@ -62,7 +62,7 @@ I margini di crescita veri non sono tecnici di base, ma di **messa a fuoco**:
 
 ### 3.2 Meta description assenti o generiche — IMPATTO ALTO
 - **Evidenza:** `Base.astro` emette la description solo se passata. Le pagine passano `page.intro` (prosa lunga, spesso >160 caratteri, a volte con HTML inline su EstateDetail). **Le schede vino non passano alcuna description.**
-- **Impatto:** snippet SERP troncati o auto-generati da Google; 20 pagine senza description.
+- **Impatto:** snippet SERP troncati o auto-generati da Google; 19 schede vino senza description.
 - **Fix:** campo `seoDescription` (150-160 car.) per pagina; per le schede vino generarla dai dati del vino.
 - **Priorità:** 1
 
@@ -91,7 +91,7 @@ I margini di crescita veri non sono tecnici di base, ma di **messa a fuoco**:
 ## 4. Findings — Contenuto e link interni
 
 ### 4.1 Schede vino orfane — IMPATTO ALTO
-- **Evidenza:** 0 link interni a `/vini/<slug>` (`grep` su `src/` e `content/`). Il catalogo `WineCatalog.astro` mostra le bottiglie come `<div>`, non come `<a>`. Le 20 schede (40 con EN) sono raggiungibili solo via sitemap.
+- **Evidenza:** 0 link interni a `/vini/<slug>` (`grep` su `src/` e `content/`). Il catalogo `WineCatalog.astro` mostra le bottiglie come `<div>`, non come `<a>`. Le 19 schede (38 con EN) sono raggiungibili solo via sitemap.
 - **Impatto:** nessun flusso di PageRank interno → Google le percepisce come poco importanti → **19 non indicizzate**.
 - **Fix:** rendere ogni bottiglia del catalogo un link alla scheda `/vini/<slug>`. Richiede di allineare i nomi del catalogo (`content/i-vini.md`) agli slug (`src/data/wines.js`).
 - **Priorità:** 2
@@ -154,7 +154,7 @@ Tutti i dati necessari sono già nel repo (`content/site.md`, `content/contatti.
 5. **`<h1>` (sr-only) in home.**
 
 ### P2 — Alto impatto (richiede un po' di contenuti)
-6. **Collegare il catalogo alle schede vino** (`WineCatalog` → `/vini/<slug>`). → risolve le 20 pagine orfane, sblocca i 19 "non indicizzati".
+6. **Collegare il catalogo alle schede vino** (`WineCatalog` → `/vini/<slug>`). → risolve le 19 pagine orfane, sblocca i 19 "non indicizzati".
 7. **Arricchire le schede vino** (vitigno, denominazione, tenuta, nota degustativa) IT/EN + `Product` schema.
 8. **Blocchi-risposta + FAQ** (`FAQPage`) sulle pagine chiave (tenute, wine resort, vini).
 9. **`BreadcrumbList`** su schede vino e tenute.

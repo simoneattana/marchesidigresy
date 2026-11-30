@@ -23,6 +23,7 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
 - **Live (verificato 18/11):** GA4 consent-gated sulla **proprietà propria `G-YYBYJVM4J1`**, sitemap (`/sitemap-index.xml`, 60 URL) e `robots.txt` **in produzione** su `www.marchesidigresy.com` (HTTP 200).
 - **Live (verificato 26/11):** redirect 301 dei vecchi URL Webflow mappati alle **pagine nuove corrispondenti** (standalone nginx RunCloud), verificati live.
 - **Live (verificato 30/11):** quick win SEO/GEO **P1** — title+description keyword-oriented IT/EN, JSON-LD `Winery`+`WebSite` su tutte le pagine, Open Graph/Twitter, `public/llms.txt`, H1 sr-only — **in produzione** (home/pagine/schede vino IT+EN + `llms.txt` → HTTP 200, title/OG/JSON-LD nuovi live). Audit completo in `docs/SEO-GEO-AUDIT.md`.
+- **Live (verificato 30/11, P2 invisibile):** Product + BreadcrumbList JSON-LD su schede vino (**19**×2) e tenute + sitemap con alternate i18n — in produzione (deploy `d66ea5a`), **zero impatto visivo** (body renderizzato identico, verificato). ⚠ `main` indietro di commit non pushati.
 - **Da fare a mano (utente):** vedi Prossimi passi.
 
 ## 5. Ultima sessione (2026-11-30) — SEO/GEO P1
@@ -32,8 +33,9 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
   - **JSON-LD** `@graph` (`Winery` con NAP/`sameAs`/P.IVA/`foundingDate` 1797 + `WebSite`) su **tutte** le pagine, da nuovo blocco `org` in `content/site.md`.
   - **Open Graph + Twitter Card** in `Base.astro`; **`public/llms.txt`**; **`<h1>` sr-only** sulle home IT/EN (+ utility `.sr-only`).
 - File toccati: `src/layouts/{Base,Page,EstateDetail,Contatti,CookiePolicy,WineDetail}.astro`; `src/pages/{index,i-vini,letenute}.astro` + gemelli `en/`; `content/*.md` + `content/en/*.md` (20 file) + `content/site.md`; `src/styles/global.css`; `public/llms.txt`; `docs/SEO-GEO-AUDIT.md`; `CHANGELOG.md`.
-- **Committato su `main` in locale (`8e32dd1`), deployato e live.** Deploy: build → clone branch `deploy` nello scratchpad → commit `d664b79` → `git push origin deploy` → webhook RunCloud → verificato live (30/11). ⚠ `main` **non ancora pushato** su GitHub (origin/main indietro di 1 commit).
-- **P2 in attesa** (vedi audit): collegare catalogo→schede vino (⚠ i link furono **rimossi di proposito** per fedeltà alla produzione, vedi CHANGELOG "Removed"), arricchire schede vino + `Product` schema, FAQ + `FAQPage`, `BreadcrumbList`.
+- **P1 live e pushato:** `main` `8e32dd1`+`c7e9ac0` (su origin), deploy `d664b79` → live.
+- **P2 invisibile fatto e live (30/11):** Product + BreadcrumbList JSON-LD su schede vino (**19**×2) e tenute, sitemap con alternate i18n. Deploy `d66ea5a`, verificato live (schema+sitemap+200). `main` `42f9996` (+ nota HANDOFF) **non ancora pushato**. Zero impatto frontend (body renderizzato identico, verificato).
+- **P2 restante (tocca il frontend → richiede ok):** collegare catalogo→schede vino (⚠ link **rimossi di proposito** per fedeltà, vedi CHANGELOG "Removed"; prima verificare com'era in produzione Webflow), testi/FAQ visibili sulle schede. Opzione **invisibile**: estrarre vitigno/note dai PDF (`public/assets/wines/*/scheda-tecnica.pdf`) per arricchire il `Product` schema.
 
 ### Sessione precedente (26/11)
 - **Alert Google Search Console "Nuovi motivi impediscono l'indicizzazione".** Analizzato il report *Indicizzazione pagine*: **nessun difetto reale** — i motivi (reindirizzamento, duplicata senza canonico, 404, alternativa con canonical) sono il normale strascico della migrazione. 49 pagine indicizzate, 60/60 URL sitemap a 200, canonical self + hreflang IT/EN corretti (verificato live).
@@ -66,7 +68,7 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
 7. ✅ **Analytics di proprietà (18/11):** creata proprietà GA4 propria `G-YYBYJVM4J1`, attiva sul sito. Lo **storico vecchio** (`G-XYWY12QBCB`) è su una proprietà altrui, **non accessibile/perso**; la nuova parte da zero. Se serve lo storico, farsi dare l'accesso a `G-XYWY12QBCB` dal cliente/vecchia agenzia.
 8. **Cleanup Webflow**: alla disdetta, rimuovere da Aruba il TXT residuo `proxy-ssl.webflow.com` (apex+www).
 9. ✅ **Fatto (30/11): Deploy P1 SEO/GEO** (branch `deploy`, commit `d664b79`) + verificato live (title/description/OG/JSON-LD/`llms.txt` → 200). ⚠ Resta da **pushare `main`** su GitHub (ok utente). Consigliato: validare il JSON-LD col Rich Results Test di Google.
-10. **SEO/GEO P2** (vedi `docs/SEO-GEO-AUDIT.md`): schede vino (link dal catalogo + contenuti + `Product` schema), FAQ + `FAQPage`, `BreadcrumbList`, sitemap i18n.
+10. ✅ **SEO/GEO P2 invisibile — FATTO e live (30/11):** `Product` + `BreadcrumbList` JSON-LD (schede vino + tenute), sitemap i18n. **Restano** (toccano il frontend, con ok): link catalogo→schede, testi/FAQ visibili. Opzione invisibile: dati vino dai PDF schede tecniche nello schema.
 
 ## 8. Trappole note
 - Stack RunCloud "Native NGINX + Custom config" **non esegue i `.php`** di default: serve l'handler nginx (in `mdg.location.main-before.www-to-non-www.conf`, socket `/run/mdg.sock`).
