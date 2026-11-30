@@ -1,5 +1,7 @@
 ---
 title: "Contacts"
+seoTitle: "Contacts and where we are, Barbaresco"
+seoDescription: "Contact Marchesi di Grésy: Azienda Agricola Martinenga in Barbaresco (CN), Italy. Phone, email, map and booking for cellar tastings."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

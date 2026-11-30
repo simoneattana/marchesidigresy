@@ -1,5 +1,7 @@
 ---
 title: "La Serra"
+seoTitle: "La Serra, Moscato d'Asti in Monferrato"
+seoDescription: "La Serra, the Marchesi di Grésy estate in Monferrato where Moscato d'Asti DOCG and the winery's dessert wines are born."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

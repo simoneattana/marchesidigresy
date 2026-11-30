@@ -13,7 +13,7 @@ const CREST = '/assets/img/crest.png';
 const NAME = 'Tenute Cisa Asinari dei Marchesi di Grésy';
 const updatedLabel = lang === 'en' ? 'Last updated:' : 'Ultimo aggiornamento:';
 ---
-<Base title={page.title} description={page.intro} lang={lang}>
+<Base title={page.seoTitle ?? page.title} description={page.seoDescription ?? page.intro} lang={lang}>
   <header class="legal-hero">
     <Nav items={site.menu} logo={CREST} name={NAME} />
     <img class="legal-hero__crest" src={CREST} alt={NAME} width="440" height="276" />

@@ -1,5 +1,7 @@
 ---
 title: "Martinenga"
+seoTitle: "Martinenga, the Barbaresco monopole"
+seoDescription: "Martinenga, a vine amphitheatre in the heart of Barbaresco DOCG and a family monopole since 1797. Home of the Gaiun and Camp Gros wines."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

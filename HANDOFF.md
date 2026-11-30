@@ -1,6 +1,6 @@
 # HANDOFF — Marchesi di Grésy
 
-Aggiornato: 2026-11-26
+Aggiornato: 2026-11-30
 
 ## 1. Obiettivo
 Sito della tenuta Marchesi di Grésy portato da Webflow a **Astro statico** self-hosted su RunCloud, per eliminare il canone Webflow. Bilingue IT/EN, Claude come CMS via Markdown. **Live in produzione dal 29/09/2026.**
@@ -22,9 +22,20 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
 - **Funziona (verificato 29/09):** `https://www.marchesidigresy.com` live su RunCloud, cert Let's Encrypt valido (→ 28/12), apex → 301 → www. DNS propagato su tutti i resolver. **Modulo contatti attivo**: POST → `{"ok":true}`, mail consegnata in inbox (test a info@simoneattana.com).
 - **Live (verificato 18/11):** GA4 consent-gated sulla **proprietà propria `G-YYBYJVM4J1`**, sitemap (`/sitemap-index.xml`, 60 URL) e `robots.txt` **in produzione** su `www.marchesidigresy.com` (HTTP 200).
 - **Live (verificato 26/11):** redirect 301 dei vecchi URL Webflow mappati alle **pagine nuove corrispondenti** (standalone nginx RunCloud), verificati live.
+- **Pronto in locale (build verde, NON ancora deployato) (30/11):** quick win SEO/GEO **P1** — title+description keyword-oriented IT/EN, JSON-LD `Winery`+`WebSite` su tutte le pagine, Open Graph/Twitter, `public/llms.txt`, H1 sr-only. Audit completo in `docs/SEO-GEO-AUDIT.md`. **Da committare e deployare** (branch `deploy`) con ok utente.
 - **Da fare a mano (utente):** vedi Prossimi passi.
 
-## 5. Ultima sessione (2026-11-26)
+## 5. Ultima sessione (2026-11-30) — SEO/GEO P1
+- **Audit SEO/GEO completo** (`docs/SEO-GEO-AUDIT.md`) con dati reali GSC (~11 gg dal 17/11: 234 clic, 2,18K impr., CTR 10,8%, pos. 4,5; query quasi solo brand; **51 pagine indicizzate / 29 no, di cui 19 "Rilevata ma non indicizzata"** = schede vino orfane e scarne).
+- **Implementati i quick win P1** (gate piano→codice ok dall'utente), build verde (60 pagine), verificati nell'output HTML IT+EN:
+  - **Title + meta description** keyword-oriented su tutte le pagine (nuovi `seoTitle`/`seoDescription` nei frontmatter + default brand " — Marchesi di Grésy" in `Base.astro`).
+  - **JSON-LD** `@graph` (`Winery` con NAP/`sameAs`/P.IVA/`foundingDate` 1797 + `WebSite`) su **tutte** le pagine, da nuovo blocco `org` in `content/site.md`.
+  - **Open Graph + Twitter Card** in `Base.astro`; **`public/llms.txt`**; **`<h1>` sr-only** sulle home IT/EN (+ utility `.sr-only`).
+- File toccati: `src/layouts/{Base,Page,EstateDetail,Contatti,CookiePolicy,WineDetail}.astro`; `src/pages/{index,i-vini,letenute}.astro` + gemelli `en/`; `content/*.md` + `content/en/*.md` (20 file) + `content/site.md`; `src/styles/global.css`; `public/llms.txt`; `docs/SEO-GEO-AUDIT.md`; `CHANGELOG.md`.
+- **NON ancora committato né deployato.** Deploy in produzione = **gate** (attende ok utente).
+- **P2 in attesa** (vedi audit): collegare catalogo→schede vino (⚠ i link furono **rimossi di proposito** per fedeltà alla produzione, vedi CHANGELOG "Removed"), arricchire schede vino + `Product` schema, FAQ + `FAQPage`, `BreadcrumbList`.
+
+### Sessione precedente (26/11)
 - **Alert Google Search Console "Nuovi motivi impediscono l'indicizzazione".** Analizzato il report *Indicizzazione pagine*: **nessun difetto reale** — i motivi (reindirizzamento, duplicata senza canonico, 404, alternativa con canonical) sono il normale strascico della migrazione. 49 pagine indicizzate, 60/60 URL sitemap a 200, canonical self + hreflang IT/EN corretti (verificato live).
 - **Link rotti legacy → pagine nuove (301).** Ricostruita la struttura URL della vecchia produzione Webflow (snapshot `../marchesidigresy-webflow-snapshot` + grafo link interni + GSC); ogni vecchio URL rotto o mandato genericamente in home ora reindirizza alla pagina corrispondente: `/about`→`/letenute`, `/agriturismo`→`/wine-resort`, `/diary`→`/`, `/vini/chardonnay`(+`-copy`,`-copy-2`)→`/vini/chardonnay-langhe-doc`, `/news`+`/news/*`+`/press`+`/press-area/*`→`/i-vini`.
 - **Deploy:** regole aggiunte alla standalone nginx `mdg.location.main-before.www-to-non-www.conf` dal pannello RunCloud (`nginx -t` ok + reload); handler `/contact.php` (chiave SendGrid) **lasciato intatto**. Verificato live: vecchi URL → 301 al target giusto, target → 200, pagine IT/EN e URL puliti → 200. Repo: `deploy/nginx-runcloud.conf` allineato.
@@ -54,6 +65,8 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
 6. ✅ **Search Console (18/11):** creata proprietà propria **URL-prefix `https://www.marchesidigresy.com/`**, verificata (File HTML → `public/googleae919649c59bc061.html`); **sitemap `sitemap-index.xml` inviata** (stato iniziale "Impossibile recuperare" = normale appena dopo l'invio, si risolve quando Google la scarica). Nota: la vecchia GSC verificata via DNS è di qualcun altro (storico ricerca non accessibile).
 7. ✅ **Analytics di proprietà (18/11):** creata proprietà GA4 propria `G-YYBYJVM4J1`, attiva sul sito. Lo **storico vecchio** (`G-XYWY12QBCB`) è su una proprietà altrui, **non accessibile/perso**; la nuova parte da zero. Se serve lo storico, farsi dare l'accesso a `G-XYWY12QBCB` dal cliente/vecchia agenzia.
 8. **Cleanup Webflow**: alla disdetta, rimuovere da Aruba il TXT residuo `proxy-ssl.webflow.com` (apex+www).
+9. **Deploy P1 SEO/GEO** (branch `deploy`) + verifica live (title/description, Open Graph, JSON-LD con Rich Results Test, `llms.txt`) — **gate: attende ok utente.**
+10. **SEO/GEO P2** (vedi `docs/SEO-GEO-AUDIT.md`): schede vino (link dal catalogo + contenuti + `Product` schema), FAQ + `FAQPage`, `BreadcrumbList`, sitemap i18n.
 
 ## 8. Trappole note
 - Stack RunCloud "Native NGINX + Custom config" **non esegue i `.php`** di default: serve l'handler nginx (in `mdg.location.main-before.www-to-non-www.conf`, socket `/run/mdg.sock`).

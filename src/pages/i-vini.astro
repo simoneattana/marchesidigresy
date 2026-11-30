@@ -8,7 +8,7 @@ import { loadContent, loadSite } from '../lib/content.js';
 const site = loadSite();
 const page = loadContent('i-vini');
 ---
-<Base title={page.title} description={page.intro} lang={site.lang}>
+<Base title={page.seoTitle ?? page.title} description={page.seoDescription ?? page.intro} lang={site.lang}>
   <Hero hero={page.hero} menu={site.menu} title={page.hero.title} />
 
   <section class="intro">

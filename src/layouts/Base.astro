@@ -4,12 +4,27 @@ import { readFileSync } from 'node:fs';
 import CookieBanner from '../components/CookieBanner.astro';
 import Analytics from '../components/Analytics.astro';
 import { canonicalPath, localizedUrl, hasEn } from '../lib/i18n.js';
+import { loadSite } from '../lib/content.js';
 import '../styles/tokens.generated.css';
 import '../styles/fonts.css';   // Libre Baskerville self-hosted (niente Google)
 import '../styles/global.css';
 
-interface Props { title?: string; description?: string; lang?: string; }
-const { title = 'Marchesi di Grésy', description = '', lang = 'it' } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+  ogImage?: string;      // immagine share (default: hero-poster); schede vino passano la bottiglia
+  ogType?: string;       // og:type (default 'website')
+  schema?: object[];     // nodi JSON-LD aggiuntivi della pagina (Product, BreadcrumbList, FAQPage)
+}
+const {
+  title = 'Marchesi di Grésy',
+  description = '',
+  lang = 'it',
+  ogImage,
+  ogType = 'website',
+  schema = [],
+} = Astro.props;
 
 // Le famiglie da caricare vivono in design/typography.md — il design system decide anche i font.
 const typo = matter(readFileSync(new URL('../../design/typography.md', import.meta.url), 'utf8')).data;
@@ -23,18 +38,84 @@ const base = Astro.site ?? new URL('http://localhost:4321');
 const abs = (u) => new URL(u, base).href;
 const selfUrl = abs(localizedUrl(canonical, lang));
 const showAlt = hasEn(canonical);
+
+// Titolo finale: appende il brand quando non è già presente nel titolo.
+const BRAND = 'Marchesi di Grésy';
+const fullTitle = /grésy/i.test(title) ? title : `${title} — ${BRAND}`;
+
+// Open Graph / Twitter: immagine assoluta + locale.
+const ogImageUrl = abs(ogImage ?? '/assets/img/hero-poster.jpg');
+const ogLocale = lang === 'en' ? 'en_US' : 'it_IT';
+const ogLocaleAlt = lang === 'en' ? 'it_IT' : 'en_US';
+
+// Dati entità (NAP strutturati, lingua-neutri) da content/site.md → JSON-LD Winery + WebSite.
+const org = loadSite('it').org ?? {};
+const wineryId = abs('/') + '#winery';
+const winery = {
+  '@type': 'Winery',
+  '@id': wineryId,
+  name: org.name,
+  legalName: org.legalName,
+  alternateName: org.alternateName,
+  url: abs('/'),
+  logo: abs(org.logo ?? '/assets/img/crest.png'),
+  image: abs('/assets/img/hero-poster.jpg'),
+  description: org.description,
+  telephone: org.tel,
+  faxNumber: org.fax,
+  email: org.email,
+  vatID: org.vatID,
+  foundingDate: org.foundingYear,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: org.street,
+    postalCode: org.postalCode,
+    addressLocality: org.city,
+    addressRegion: org.province,
+    addressCountry: org.country ?? 'IT',
+  },
+  hasMap: org.map,
+  priceRange: org.priceRange,
+  sameAs: Array.isArray(org.sameAs) ? org.sameAs : undefined,
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': abs('/') + '#website',
+  url: abs('/'),
+  name: BRAND,
+  inLanguage: lang === 'en' ? 'en' : 'it-IT',
+  publisher: { '@id': wineryId },
+};
+// JSON.stringify scarta automaticamente le chiavi undefined.
+const jsonLd = { '@context': 'https://schema.org', '@graph': [winery, website, ...schema] };
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={selfUrl} />
     {showAlt && <link rel="alternate" hreflang="it" href={abs(localizedUrl(canonical, 'it'))} />}
     {showAlt && <link rel="alternate" hreflang="en" href={abs(localizedUrl(canonical, 'en'))} />}
     {showAlt && <link rel="alternate" hreflang="x-default" href={abs(localizedUrl(canonical, 'it'))} />}
+
+    {/* Open Graph */}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={selfUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    {showAlt && <meta property="og:locale:alternate" content={ogLocaleAlt} />}
+    {/* Twitter */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImageUrl} />
+
     <link rel="icon" type="image/png" href="/assets/img/favicon-256.png" />
     <link rel="preload" href="/assets/fonts/libre-baskerville-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/libre-baskerville-700-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -44,6 +125,7 @@ const showAlt = hasEn(canonical);
     {typekitId && <link rel="preconnect" href="https://use.typekit.net" crossorigin />}
     {typekitId && <link rel="stylesheet" href={`https://use.typekit.net/${typekitId}.css`} />}
     <Analytics />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <slot />

@@ -14,7 +14,7 @@ const page = loadContent('contatti', lang);
 const { cards = [], form } = page;
 const telLabel = lang === 'en' ? 'Phone' : 'Telefono';
 ---
-<Base title={page.title} lang={lang}>
+<Base title={page.seoTitle ?? page.title} description={page.seoDescription} lang={lang}>
   <Hero hero={page.hero} menu={site.menu} title={page.hero.title} />
 
   {/* ---------- Due schede contatto ---------- */}

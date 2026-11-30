@@ -1,5 +1,7 @@
 ---
 title: "Contatti"
+seoTitle: "Contatti e dove siamo, a Barbaresco"
+seoDescription: "Contatta i Marchesi di Grésy: Azienda Agricola Martinenga a Barbaresco (CN). Telefono, email, mappa e prenotazione delle degustazioni in cantina."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

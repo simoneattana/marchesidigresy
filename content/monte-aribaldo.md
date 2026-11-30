@@ -1,5 +1,7 @@
 ---
 title: "Monte Aribaldo"
+seoTitle: "Monte Aribaldo, Dolcetto d'Alba e Langhe"
+seoDescription: "Monte Aribaldo, la tenuta dei Marchesi di Grésy nelle Langhe dove nascono il Dolcetto d'Alba DOC e i vini quotidiani dell'azienda."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

@@ -1,5 +1,7 @@
 ---
 title: "Martinenga"
+seoTitle: "Martinenga, il monopolio del Barbaresco"
+seoDescription: "Martinenga, anfiteatro vitato nel cuore del Barbaresco DOCG e MGA monopolio della famiglia di Grésy dal 1797. Qui nascono Gaiun e Camp Gros."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

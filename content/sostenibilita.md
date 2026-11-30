@@ -1,5 +1,7 @@
 ---
 title: "Sostenibilità"
+seoTitle: "Sostenibilità in vigna e in cantina"
+seoDescription: "L'impegno dei Marchesi di Grésy per una viticoltura sostenibile: rispetto della vigna, del territorio delle Langhe e delle varietà autoctone."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

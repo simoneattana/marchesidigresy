@@ -12,7 +12,7 @@ const { slug, lang = 'it' } = Astro.props;
 const site = loadSite(lang);
 const page = loadContent(slug, lang);
 ---
-<Base title={page.title} description={page.intro} lang={lang}>
+<Base title={page.seoTitle ?? page.title} description={page.seoDescription ?? page.intro} lang={lang}>
   <Hero hero={page.hero} menu={site.menu} title={page.hero?.title} />
 
   {page.intro && (

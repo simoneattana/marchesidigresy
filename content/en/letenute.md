@@ -1,5 +1,7 @@
 ---
 title: "The Estates"
+seoTitle: "The Estates in the heart of Barbaresco"
+seoDescription: "The four estates of Marchesi di Grésy across Langhe and Monferrato: Martinenga in the heart of Barbaresco, Monte Aribaldo, La Serra and Monte Colombo."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

@@ -1,5 +1,7 @@
 ---
 title: "Sustainability"
+seoTitle: "Sustainability in vineyard and cellar"
+seoDescription: "Marchesi di Grésy's commitment to sustainable viticulture: respect for the vineyard, for the Langhe territory and for native grape varieties."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

@@ -1,5 +1,7 @@
 ---
 title: "Le Tenute"
+seoTitle: "Le Tenute nel cuore del Barbaresco"
+seoDescription: "Le quattro tenute dei Marchesi di Grésy tra Langhe e Monferrato: Martinenga nel cuore del Barbaresco, Monte Aribaldo, La Serra e Monte Colombo."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

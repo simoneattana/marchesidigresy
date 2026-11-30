@@ -1,6 +1,8 @@
 ---
 # Fedele allo stato parziale: solo il titolo hero è EN ("Wines"); intro e categorie restano in italiano.
 title: "Wines"
+seoTitle: "Wines: Barbaresco, Langhe and Moscato"
+seoDescription: "All the wines of Marchesi di Grésy: Barbaresco DOCG Martinenga, Gaiun and Camp Gros, Langhe, Moscato d'Asti and more. Technical sheets and vintages."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

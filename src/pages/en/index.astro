@@ -9,7 +9,8 @@ import { loadContent, loadSite } from '../../lib/content.js';
 const site = loadSite('en');
 const home = loadContent('home', 'en');
 ---
-<Base title={home.title} description={home.intro} lang="en">
+<Base title={home.seoTitle ?? home.title} description={home.seoDescription ?? home.intro} lang="en">
+  <h1 class="sr-only">Tenute Cisa Asinari dei Marchesi di Grésy — Barbaresco and the great wines of Langa</h1>
   <Hero hero={home.hero} menu={site.menu} />
 
   <section class="intro">

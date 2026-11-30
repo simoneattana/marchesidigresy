@@ -1,5 +1,7 @@
 ---
 title: "Tenute Cisa Asinari dei Marchesi di Grésy"
+seoTitle: "Marchesi di Grésy — Barbaresco e grandi vini di Langa"
+seoDescription: "Storica cantina di Barbaresco nelle Langhe dal XVIII secolo: la tenuta Martinenga, monopolio di famiglia dal 1797, e i grandi vini di Langa. Scopri le tenute."
 lang: "it"
 hero:
   crest: "/assets/img/crest.png"

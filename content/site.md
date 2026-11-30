@@ -1,6 +1,29 @@
 ---
 # Dati condivisi da TUTTE le pagine: menu overlay + footer.
 lang: "it"
+# Dati entità strutturati (JSON-LD Winery/Organization) — usati da Base.astro per lo schema.
+org:
+  name: "Tenute Cisa Asinari dei Marchesi di Grésy"
+  legalName: "Tenute Cisa Asinari dei Marchesi di Grésy S.S.A."
+  alternateName: "Marchesi di Grésy"
+  description: "Storica azienda vitivinicola di Barbaresco, nelle Langhe, attiva dalla fine del XVIII secolo. Monopolio di vinificazione della tenuta Martinenga dal 1797."
+  logo: "/assets/img/crest.png"
+  email: "hello@marchesidigresy.com"
+  tel: "+390173635221"
+  fax: "+390173635187"
+  vatID: "03462620042"
+  foundingYear: "1797"
+  street: "Strada della Stazione, 21"
+  postalCode: "12050"
+  city: "Barbaresco"
+  province: "CN"
+  country: "IT"
+  priceRange: "€€–€€€"
+  map: "https://goo.gl/maps/5jJb6J7fQHPa9Hd89"
+  sameAs:
+    - "https://www.facebook.com/marchesidigresy/"
+    - "https://www.instagram.com/marchesidigresy/"
+    - "https://twitter.com/marchesidigresy"
 # menu overlay (popup)
 menu:
   - { label: "Le Tenute", href: "/letenute" }

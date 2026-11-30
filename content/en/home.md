@@ -3,6 +3,8 @@
 # intro + corpo "The Estates" + corpo "Wines" restano in ITALIANO (non tradotti online);
 # solo i titoli di sezione, la Philosophy e le CTA sono in inglese.
 title: "Tenute Cisa Asinari dei Marchesi di Grésy"
+seoTitle: "Marchesi di Grésy — Barbaresco and the great wines of Langa"
+seoDescription: "Historic Barbaresco winery in the Langhe since the 18th century: the Martinenga estate, a family monopole since 1797, and the great wines of Langa."
 lang: "en"
 hero:
   crest: "/assets/img/crest.png"

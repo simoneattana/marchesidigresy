@@ -13,11 +13,14 @@ const w = wines[slug];
 const CREST = '/assets/img/crest.png';
 const NAME = 'Tenute Cisa Asinari dei Marchesi di Grésy';
 const catUrl = lang === 'en' ? '/en/i-vini' : '/i-vini';
+const seoDesc = lang === 'en'
+  ? `${w.name}, a wine by the Marchesi di Grésy winery in Barbaresco, Langhe (Piedmont, Italy). Technical sheet, vintages and high-resolution images.`
+  : `${w.name}, vino della cantina Marchesi di Grésy a Barbaresco, nelle Langhe (Piemonte). Scheda tecnica, annate e immagini ad alta risoluzione.`;
 const t = lang === 'en'
   ? { vintages: 'Vintages', tech: 'Download the technical sheet', hires: 'Download high resolution image', back: 'All wines' }
   : { vintages: 'Annate', tech: 'Scarica la scheda tecnica', hires: "Scarica l'immagine ad alta risoluzione", back: 'Tutti i vini' };
 ---
-<Base title={w.name} lang={lang}>
+<Base title={w.name} description={seoDesc} ogImage={w.bottle} lang={lang}>
   <header class="winehero">
     <Nav items={site.menu} logo={CREST} name={NAME} />
     <img class="winehero__crest" src={CREST} alt={NAME} width="440" height="276" />

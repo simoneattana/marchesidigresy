@@ -1,5 +1,7 @@
 ---
 title: "Monte Colombo"
+seoTitle: "Monte Colombo, Barbera d'Asti e rossi"
+seoDescription: "Monte Colombo, la tenuta nel Monferrato dei Marchesi di Grésy: terra della Barbera d'Asti e dei rossi più strutturati dell'azienda."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

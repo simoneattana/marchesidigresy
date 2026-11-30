@@ -1,5 +1,7 @@
 ---
 title: "Monte Colombo"
+seoTitle: "Monte Colombo, Barbera d'Asti and reds"
+seoDescription: "Monte Colombo, the Marchesi di Grésy estate in Monferrato: land of Barbera d'Asti and the winery's most structured red wines."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

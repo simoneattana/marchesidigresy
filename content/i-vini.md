@@ -1,5 +1,7 @@
 ---
 title: "I Vini"
+seoTitle: "Vini: Barbaresco, Langhe e Moscato"
+seoDescription: "Tutti i vini dei Marchesi di Grésy: Barbaresco DOCG Martinenga, Gaiun e Camp Gros, Langhe, Moscato d'Asti e altro. Schede tecniche e annate."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"

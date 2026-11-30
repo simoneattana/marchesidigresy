@@ -1,5 +1,7 @@
 ---
 title: "Wine Resort"
+seoTitle: "Wine Resort and hospitality in Langa"
+seoDescription: "Dai Grésy in Langa: wine resort and hospitality among the Barbaresco vineyards. Stay on the estate, visit the cellar and taste our wines."
 hero:
   crest: "/assets/img/crest.png"
   name: "Tenute Cisa Asinari dei Marchesi di Grésy"
