@@ -22,7 +22,7 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
 - **Funziona (verificato 29/09):** `https://www.marchesidigresy.com` live su RunCloud, cert Let's Encrypt valido (→ 28/12), apex → 301 → www. DNS propagato su tutti i resolver. **Modulo contatti attivo**: POST → `{"ok":true}`, mail consegnata in inbox (test a info@simoneattana.com).
 - **Live (verificato 18/11):** GA4 consent-gated sulla **proprietà propria `G-YYBYJVM4J1`**, sitemap (`/sitemap-index.xml`, 60 URL) e `robots.txt` **in produzione** su `www.marchesidigresy.com` (HTTP 200).
 - **Live (verificato 26/11):** redirect 301 dei vecchi URL Webflow mappati alle **pagine nuove corrispondenti** (standalone nginx RunCloud), verificati live.
-- **Pronto in locale (build verde, NON ancora deployato) (30/11):** quick win SEO/GEO **P1** — title+description keyword-oriented IT/EN, JSON-LD `Winery`+`WebSite` su tutte le pagine, Open Graph/Twitter, `public/llms.txt`, H1 sr-only. Audit completo in `docs/SEO-GEO-AUDIT.md`. **Da committare e deployare** (branch `deploy`) con ok utente.
+- **Live (verificato 30/11):** quick win SEO/GEO **P1** — title+description keyword-oriented IT/EN, JSON-LD `Winery`+`WebSite` su tutte le pagine, Open Graph/Twitter, `public/llms.txt`, H1 sr-only — **in produzione** (home/pagine/schede vino IT+EN + `llms.txt` → HTTP 200, title/OG/JSON-LD nuovi live). Audit completo in `docs/SEO-GEO-AUDIT.md`.
 - **Da fare a mano (utente):** vedi Prossimi passi.
 
 ## 5. Ultima sessione (2026-11-30) — SEO/GEO P1
@@ -32,7 +32,7 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
   - **JSON-LD** `@graph` (`Winery` con NAP/`sameAs`/P.IVA/`foundingDate` 1797 + `WebSite`) su **tutte** le pagine, da nuovo blocco `org` in `content/site.md`.
   - **Open Graph + Twitter Card** in `Base.astro`; **`public/llms.txt`**; **`<h1>` sr-only** sulle home IT/EN (+ utility `.sr-only`).
 - File toccati: `src/layouts/{Base,Page,EstateDetail,Contatti,CookiePolicy,WineDetail}.astro`; `src/pages/{index,i-vini,letenute}.astro` + gemelli `en/`; `content/*.md` + `content/en/*.md` (20 file) + `content/site.md`; `src/styles/global.css`; `public/llms.txt`; `docs/SEO-GEO-AUDIT.md`; `CHANGELOG.md`.
-- **NON ancora committato né deployato.** Deploy in produzione = **gate** (attende ok utente).
+- **Committato su `main` in locale (`8e32dd1`), deployato e live.** Deploy: build → clone branch `deploy` nello scratchpad → commit `d664b79` → `git push origin deploy` → webhook RunCloud → verificato live (30/11). ⚠ `main` **non ancora pushato** su GitHub (origin/main indietro di 1 commit).
 - **P2 in attesa** (vedi audit): collegare catalogo→schede vino (⚠ i link furono **rimossi di proposito** per fedeltà alla produzione, vedi CHANGELOG "Removed"), arricchire schede vino + `Product` schema, FAQ + `FAQPage`, `BreadcrumbList`.
 
 ### Sessione precedente (26/11)
@@ -65,7 +65,7 @@ Nessun test. Variabili d'ambiente per il build: **nessuna**. La API key SendGrid
 6. ✅ **Search Console (18/11):** creata proprietà propria **URL-prefix `https://www.marchesidigresy.com/`**, verificata (File HTML → `public/googleae919649c59bc061.html`); **sitemap `sitemap-index.xml` inviata** (stato iniziale "Impossibile recuperare" = normale appena dopo l'invio, si risolve quando Google la scarica). Nota: la vecchia GSC verificata via DNS è di qualcun altro (storico ricerca non accessibile).
 7. ✅ **Analytics di proprietà (18/11):** creata proprietà GA4 propria `G-YYBYJVM4J1`, attiva sul sito. Lo **storico vecchio** (`G-XYWY12QBCB`) è su una proprietà altrui, **non accessibile/perso**; la nuova parte da zero. Se serve lo storico, farsi dare l'accesso a `G-XYWY12QBCB` dal cliente/vecchia agenzia.
 8. **Cleanup Webflow**: alla disdetta, rimuovere da Aruba il TXT residuo `proxy-ssl.webflow.com` (apex+www).
-9. **Deploy P1 SEO/GEO** (branch `deploy`) + verifica live (title/description, Open Graph, JSON-LD con Rich Results Test, `llms.txt`) — **gate: attende ok utente.**
+9. ✅ **Fatto (30/11): Deploy P1 SEO/GEO** (branch `deploy`, commit `d664b79`) + verificato live (title/description/OG/JSON-LD/`llms.txt` → 200). ⚠ Resta da **pushare `main`** su GitHub (ok utente). Consigliato: validare il JSON-LD col Rich Results Test di Google.
 10. **SEO/GEO P2** (vedi `docs/SEO-GEO-AUDIT.md`): schede vino (link dal catalogo + contenuti + `Product` schema), FAQ + `FAQPage`, `BreadcrumbList`, sitemap i18n.
 
 ## 8. Trappole note
